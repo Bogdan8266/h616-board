@@ -3453,6 +3453,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 114.3) (xy 139.7 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5897c08b-5789-431c-8e6f-a664fe48e206")
+	)
+	(wire
+		(pts
 			(xy 182.88 91.44) (xy 182.88 96.52)
 		)
 		(stroke
@@ -3470,6 +3480,16 @@
 			(type default)
 		)
 		(uuid "5e45b3dc-7001-4905-9122-c1d7f6971d9e")
+	)
+	(wire
+		(pts
+			(xy 101.6 120.65) (xy 101.6 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f1909c6-632b-4b0e-a957-30113afb1542")
 	)
 	(wire
 		(pts
@@ -3540,16 +3560,6 @@
 			(type default)
 		)
 		(uuid "78ad2b79-8fe5-47f3-8e29-776edf129c45")
-	)
-	(wire
-		(pts
-			(xy 31.75 63.5) (xy 31.75 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83a56013-eb0b-468f-a4b3-68b7cb2db30d")
 	)
 	(wire
 		(pts
@@ -4195,9 +4205,9 @@
 			)
 		)
 	)
-	(global_label "PMU_SCK"
+	(global_label "SW_SCK"
 		(shape input)
-		(at 139.7 109.22 0)
+		(at 139.7 114.3 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4205,9 +4215,9 @@
 			)
 			(justify left)
 		)
-		(uuid "22d371b0-f5d5-4db1-9c6e-d71b48747a50")
+		(uuid "1982d6c0-65a4-44ba-90e3-9b999a708747")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 146.4347 109.22 0)
+			(at 150.0632 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4219,9 +4229,9 @@
 			)
 		)
 	)
-	(global_label "PMU_SDA"
+	(global_label "SW_SDA"
 		(shape input)
-		(at 101.6 110.49 180)
+		(at 101.6 120.65 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4229,9 +4239,9 @@
 			)
 			(justify right)
 		)
-		(uuid "cf8d33f0-4270-4910-a196-a1ca3431586e")
+		(uuid "6b6c5a97-0960-401e-9872-f76fc63896bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.0467 110.49 0)
+			(at 91.4182 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5114,84 +5124,6 @@
 			(project "H616_devboard"
 				(path "/44f68964-8d75-4db0-b784-705712e148bc/34c0604f-0eea-4ed0-a3f4-7af63e92cae5"
 					(reference "C73")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 31.75 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "63808acd-f173-45a0-ac01-9ce97430771f")
-		(property "Reference" "#PWR095"
-			(at 31.75 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 31.75 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 31.75 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 31.75 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ae020839-2e18-42a3-b8d7-9444a0c53af0")
-		)
-		(instances
-			(project "H616_devboard"
-				(path "/44f68964-8d75-4db0-b784-705712e148bc/34c0604f-0eea-4ed0-a3f4-7af63e92cae5"
-					(reference "#PWR095")
 					(unit 1)
 				)
 			)

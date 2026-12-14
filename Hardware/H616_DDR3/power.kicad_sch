@@ -8402,6 +8402,10 @@
 		(uuid "7e4fb5fe-540f-4163-888f-095c8a3b3701")
 	)
 	(no_connect
+		(at 100.33 88.9)
+		(uuid "890c97a0-a84c-4209-92b6-732dfe2b2b80")
+	)
+	(no_connect
 		(at 69.85 54.61)
 		(uuid "9da8835c-9bb8-4355-9b20-616d4f02c329")
 	)
@@ -9911,16 +9915,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 88.9) (xy 111.76 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b29b804b-6896-44b4-8c02-8f93ff86393d")
-	)
-	(wire
-		(pts
 			(xy 227.33 52.07) (xy 227.33 54.61)
 		)
 		(stroke
@@ -10810,7 +10804,7 @@
 		(uuid "acda2749-7ce1-475f-897c-0f5a4615be70")
 	)
 	(label "VDD_CPUFB"
-		(at 111.76 88.9 180)
+		(at 115.57 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11344,11 +11338,11 @@
 		(at 53.34 92.71 180)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "09b52d08-7465-4e67-add9-9ad1891579e2")
 		(property "Reference" "C23"
 			(at 50.8 95.25 0)
@@ -12755,7 +12749,7 @@
 			)
 		)
 		(property "Value" "+5VP"
-			(at 102.87 71.12 90)
+			(at 103.124 71.628 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13919,11 +13913,11 @@
 		(at 109.22 76.2 90)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "4e0ff35c-8b45-46f2-bada-081c2843414a")
 		(property "Reference" "L2"
 			(at 106.68 73.66 90)
@@ -14311,11 +14305,11 @@
 		(at 53.34 110.49 180)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "568b14e2-5242-4027-a1af-f8a5b7caaa18")
 		(property "Reference" "C24"
 			(at 50.8 113.03 0)
@@ -14548,11 +14542,11 @@
 		(at 109.22 69.85 90)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "66855b13-248b-4ce1-ba7d-d2dbc6ffd074")
 		(property "Reference" "C30"
 			(at 106.68 66.04 90)
@@ -15410,11 +15404,11 @@
 		(at 53.34 125.73 180)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "7b259224-9bb8-4172-8deb-b581d2ad50a8")
 		(property "Reference" "C25"
 			(at 50.8 128.27 0)
@@ -15803,11 +15797,11 @@
 		(at 118.11 80.01 0)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "85978912-57eb-490e-83f6-8014a9454c29")
 		(property "Reference" "C36"
@@ -15967,11 +15961,11 @@
 		(at 44.45 92.71 180)
 		(unit 1)
 		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "8aad1aa5-12f1-4dbe-bdba-524f33551447")
 		(property "Reference" "C18"
 			(at 41.91 95.25 0)
@@ -19366,7 +19360,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 101.6 68.58 90)
+			(at 104.394 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
