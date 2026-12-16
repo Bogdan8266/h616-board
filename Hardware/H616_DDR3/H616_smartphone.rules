@@ -1,0 +1,279 @@
+
+(rules PCB H616_smartphone.dsn
+  (snapAngle 
+    fortyfive_degree
+  )
+  (rule
+    (width 100.0)
+    (clearance 100.0)
+    (clearance 50.0 (type smd_to_turn_gap))
+    (clearance 25.0 (type smd))
+    (clearance 100.0 (type USB))
+    (clearance 100.0 (type "DDR3_DATA_HB,DDR3_OTHER"))
+    (clearance 100.0 (type "DDR3_DIFF"))
+    (clearance 100.0 (type "DDR3_OTHER"))
+    (clearance 100.0 (type "DDR3_ADDR"))
+    (clearance 100.0 (type EMMC,Default))
+    (clearance 100.0 (type "DDR3_DATA_HB,Default"))
+    (clearance 100.0 (type "DDR3_DATA_LB,DDR3_OTHER"))
+    (clearance 100.0 (type "DDR3_DATA_LB,Default"))
+    (clearance 0.0 (type "board_edge"))
+  )
+  (padstack "Via[0-7]_400:300_um"
+    (shape
+      (circle F.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle In1.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle In2.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle In3.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle In4.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle In5.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle In6.Cu 400.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 400.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-7]_400:300_um" "Via[0-7]_400:300_um" default
+  )
+  (via 
+    "Via[0-7]_400:300_um-USB" "Via[0-7]_400:300_um" USB
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_DATA_HB,DDR3_OTHER" "Via[0-7]_400:300_um" "DDR3_DATA_HB,DDR3_OTHER"
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_DIFF" "Via[0-7]_400:300_um" "DDR3_DIFF"
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_OTHER" "Via[0-7]_400:300_um" "DDR3_OTHER"
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_ADDR" "Via[0-7]_400:300_um" "DDR3_ADDR"
+  )
+  (via 
+    "Via[0-7]_400:300_um-EMMC,Default" "Via[0-7]_400:300_um" EMMC,Default
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_DATA_HB,Default" "Via[0-7]_400:300_um" "DDR3_DATA_HB,Default"
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_DATA_LB,DDR3_OTHER" "Via[0-7]_400:300_um" "DDR3_DATA_LB,DDR3_OTHER"
+  )
+  (via 
+    "Via[0-7]_400:300_um-DDR3_DATA_LB,Default" "Via[0-7]_400:300_um" "DDR3_DATA_LB,Default"
+  )
+  (viaRule
+    default "Via[0-7]_400:300_um"
+  )
+  (viaRule
+    default "Via[0-7]_400:300_um"
+  )
+  (viaRule
+    USB "Via[0-7]_400:300_um-USB"
+  )
+  (viaRule
+    "DDR3_DATA_HB,DDR3_OTHER" "Via[0-7]_400:300_um-DDR3_DATA_HB,DDR3_OTHER"
+  )
+  (viaRule
+    "DDR3_DIFF" "Via[0-7]_400:300_um-DDR3_DIFF"
+  )
+  (viaRule
+    "DDR3_OTHER" "Via[0-7]_400:300_um-DDR3_OTHER"
+  )
+  (viaRule
+    "DDR3_ADDR" "Via[0-7]_400:300_um-DDR3_ADDR"
+  )
+  (viaRule
+    EMMC,Default "Via[0-7]_400:300_um-EMMC,Default"
+  )
+  (viaRule
+    "DDR3_DATA_HB,Default" "Via[0-7]_400:300_um-DDR3_DATA_HB,Default"
+  )
+  (viaRule
+    "DDR3_DATA_LB,DDR3_OTHER" "Via[0-7]_400:300_um-DDR3_DATA_LB,DDR3_OTHER"
+  )
+  (viaRule
+    "DDR3_DATA_LB,Default" "Via[0-7]_400:300_um-DDR3_DATA_LB,Default"
+  )
+  (class default
+    "@:no_net_0" "/IO1/TX_PI9" /IO2/CK+ "/IO2/CK-" "/IO2/D0-" /IO2/D0+ "unconnected-(U9-NC-Pad6)" "unconnected-(U9-NC-Pad7)"
+    "unconnected-(U9-NC-Pad9)" "unconnected-(U9-NC-Pad10)" "/IO2/SOC_XOUT" "/IO2/SOC_XIN" /POWER/DCDCEN "Net-(U13-EN)" "SW_SDA" "SW_SCK"
+    "unconnected-(U1B-PG18-PadA2)" /IO1/PG6 /IO1/PG0 /IO1/PG15 /IO1/PH9 "/IO1/<NO NET>" "AP_RESET" "unconnected-(U1C-EPHY_TXP-PadA19)"
+    "unconnected-(U1C-EPYH_TXN-PadA20)" "unconnected-(U1B-PG19-PadB2)" /IO1/PG9 /IO1/PG7 /IO1/PG3 /IO1/PG5 "unconnected-(U1B-PG16-PadB8)" /IO1/PG14
+    /IO1/PG11 /IO1/PH7 /IO1/PH10 /IO1/PH5 /IO1/PH2 "unconnected-(U1C-FEL-PadB17)" "PMU_SDA" "unconnected-(U1C-EPHY_RTX-PadB19)"
+    "unconnected-(U1C-EPHY_RXP-PadB20)" "unconnected-(U1C-EPHY_RXN-PadB21)" "unconnected-(U1B-PC2-PadC1)" "unconnected-(U1B-PG17-PadC3)" /IO1/PG8 /IO1/PG4 /IO1/PG2 /IO1/PG1
+    /IO1/PG10 /IO1/PG12 /IO1/PG13 "unconnected-(U1C-REFCLK_OUT-PadC11)" /IO1/PH8 /IO1/PH6 /IO1/PH3 "unconnected-(U1C-JTAG_SEL-PadC16)"
+    "Net-(U1C-AC_VRA1)" "PMU_SCK" /IO2/D2+ "/IO2/D2-" "unconnected-(U1B-PC3-PadD1)" "unconnected-(U1B-PC4-PadD2)" /IO1/PI1 "Net-(U1C-DXLDO_OUT)"
+    "unconnected-(U1C-PLLTEST-PadD14)" TXConvOut RXConvIn "Net-(U1C-AC_AVCC)" /IO2/D1+ "/IO2/D1-" /IO1/PI3 "unconnected-(U1B-PI13-PadE5)"
+    "unconnected-(U1B-PC7-PadF4)" /IO2/HSCL "unconnected-(U1B-PC12-PadG2)" IRQ /IO1/PI2 /IO2/HCEC /IO2/HHPD "unconnected-(U1C-LINEOUTL-PadG19)"
+    "unconnected-(U1C-LINEOUTR-PadG20)" /IO2/HSDA /IO1/PI5 /IO1/PI6 /IO1/PI0 "/IO1/SDC0_D1" "/IO1/SDC0_D0" "Net-(U1C-VRA2)"
+    "Net-(U1C-VRA1)" "/IO2/TV_OUT" "/IO1/SDC0_CLK" "/IO1/SDC0_DET" "/IO1/SDC0_CMD" "unconnected-(U1B-PI11-PadK4)" "unconnected-(U1B-PI12-PadK5)" "unconnected-(U1B-PI16-PadK6)"
+    "Net-(U1C-REXT)" "/IO1/SDC0_D3" "/IO1/SDC0_D2" /IO1/PI15 "/IO1/RX_PI10" /IO1/PI14 "Net-(U1A-SZQ)" "unconnected-(U1C-LRADC-PadL18)"
+    /DRAM/SDQ26 /DRAM/SDQ25 /DRAM/SDQ27 /DRAM/SDQ28 /DRAM/SDQ30 /DRAM/SDQ24 /DRAM/SDQ31 /DRAM/SDQ23
+    /DRAM/SDQ20 /DRAM/SDQ22 /DRAM/SDQ16 /DRAM/SDQ18 /DRAM/SDQ21 /DRAM/SDQ19 /DRAM/SDQ29 /DRAM/SDQ17
+    "Net-(J2-SCL)" "Net-(U13-FB)" "Net-(U13-SW)" "Net-(J2-HPD{slash}HEAC-)" "Net-(U7-WL_BT_ANT)" "unconnected-(U7-NC-Pad4)" "unconnected-(U7-NC-Pad5)" "unconnected-(U7-NC-Pad8)"
+    "unconnected-(U7-XTAL_IN-Pad10)" "unconnected-(U7-XTAL_OUT-Pad11)" "unconnected-(U7-VIN_LDO_OUT-Pad21)" "unconnected-(U7-VIN_LDO-Pad23)" "unconnected-(U7-PCM_OUT-Pad25)" "unconnected-(U7-PCM_CLK-Pad26)" "unconnected-(U7-PCM_IN-Pad27)" "unconnected-(U7-PCM_SYNC-Pad28)"
+    "unconnected-(U7-SDIO_VSEL-Pad29)" "unconnected-(U7-NC-Pad30)" "unconnected-(U7-NC-Pad32)" "unconnected-(U7-NC-Pad35)" "unconnected-(U7-GPIO_6-Pad37)" "unconnected-(U7-GPIO_3-Pad38)" "unconnected-(U7-GPIO_5-Pad39)" "unconnected-(U7-GPIO_2-Pad40)"
+    "unconnected-(U7-TP1(NC)-Pad45)" "unconnected-(U7-TP2(NC)-Pad46)" "unconnected-(U7-TP3(NC)-Pad47)" "Net-(C102-Pad2)" "Net-(U12-PWROK)" /POWER/CC1 /POWER/CC2 "Net-(U12-PWRON)"
+    "Net-(L8-Pad2)" "unconnected-(U12-ALDO1-Pad13)" "unconnected-(U12-ALDO2-Pad14)" "unconnected-(U12-ALDOIN-Pad15)" "unconnected-(U12-ALDO3-Pad16)" "unconnected-(U12-ALDO4-Pad17)" "unconnected-(U12-BLDO1-Pad18)" "unconnected-(U12-BLDO3-Pad21)"
+    "unconnected-(U12-BLDO4-Pad22)" "unconnected-(U12-CLDO2-Pad24)" "Net-(U12-CPUSLDO)" "Net-(U12-LX3)" "Net-(U12-LX2)" "Net-(U12-VRTC)" "unconnected-(U12-BACKUP-Pad36)" "Net-(U12-CHGLED)"
+    "Net-(U12-TS)" "Net-(L7-Pad1)" "Net-(AE1-A)" "Net-(J2-SDA)" "unconnected-(D5-DOUT-Pad1)" "unconnected-(D5-VSS-Pad2)" "unconnected-(D5-DIN-Pad3)" "Net-(D6-K)"
+    "Net-(D2-K)" "Net-(D2-A)" "unconnected-(J4-SBU1-PadA8)" "unconnected-(J4-SBU2-PadB8)" "unconnected-(U6-NC-PadA1)" "unconnected-(U6-NC-PadA2)" "unconnected-(U6-NC-PadA7)" "unconnected-(U6-NC-PadA8)"
+    "unconnected-(U6-NC-PadA9)" "unconnected-(U6-NC-PadA10)" "unconnected-(U6-NC-PadA11)" "unconnected-(U6-NC-PadA12)" "unconnected-(U6-NC-PadA13)" "unconnected-(U6-NC-PadA14)" "unconnected-(U6-NC-PadB1)" "unconnected-(U6-NC-PadB7)"
+    "unconnected-(U6-NC-PadB8)" "unconnected-(U6-NC-PadB9)" "unconnected-(U6-NC-PadB10)" "unconnected-(U6-NC-PadB11)" "unconnected-(U6-NC-PadB12)" "unconnected-(U6-NC-PadB13)" "unconnected-(U6-NC-PadB14)" "unconnected-(U6-NC-PadC1)"
+    /IO1/VDDI "unconnected-(U6-NC-PadC3)" "unconnected-(U6-NC-PadC5)" "unconnected-(U6-NC-PadC7)" "unconnected-(U6-NC-PadC8)" "unconnected-(U6-NC-PadC9)" "unconnected-(U6-NC-PadC10)" "unconnected-(U6-NC-PadC11)"
+    "unconnected-(U6-NC-PadC12)" "unconnected-(U6-NC-PadC13)" "unconnected-(U6-NC-PadC14)" "unconnected-(U6-NC-PadD1)" "unconnected-(U6-NC-PadD2)" "unconnected-(U6-NC-PadD3)" "unconnected-(U6-NC-PadD4)" "unconnected-(U6-NC-PadD12)"
+    "unconnected-(U6-NC-PadD13)" "unconnected-(U6-NC-PadD14)" "unconnected-(U6-NC-PadE1)" "unconnected-(U6-NC-PadE2)" "unconnected-(U6-NC-PadE3)" "unconnected-(U6-NC-PadE5)" "unconnected-(U6-NC-PadE8)" "unconnected-(U6-NC-PadE9)"
+    "unconnected-(U6-NC-PadE10)" "unconnected-(U6-NC-PadE12)" "unconnected-(U6-NC-PadE13)" "unconnected-(U6-NC-PadE14)" "unconnected-(U6-NC-PadF1)" "unconnected-(U6-NC-PadF2)" "unconnected-(U6-NC-PadF3)" "unconnected-(U6-NC-PadF10)"
+    "unconnected-(U6-NC-PadF12)" "unconnected-(U6-NC-PadF13)" "unconnected-(U6-NC-PadF14)" "unconnected-(U6-NC-PadG1)" "unconnected-(U6-NC-PadG2)" "unconnected-(U6-NC-PadG3)" "unconnected-(U6-NC-PadG10)" "unconnected-(U6-NC-PadG12)"
+    "unconnected-(U6-NC-PadG13)" "unconnected-(U6-NC-PadG14)" "unconnected-(U6-NC-PadH1)" "unconnected-(U6-NC-PadH2)" "unconnected-(U6-NC-PadH3)" "unconnected-(U6-NC-PadH12)" "unconnected-(U6-NC-PadH13)" "unconnected-(U6-NC-PadH14)"
+    "unconnected-(U6-NC-PadJ1)" "unconnected-(U6-NC-PadJ2)" "unconnected-(U6-NC-PadJ3)" "unconnected-(U6-NC-PadJ12)" "unconnected-(U6-NC-PadJ13)" "unconnected-(U6-NC-PadJ14)" "unconnected-(U6-NC-PadK1)" "unconnected-(U6-NC-PadK2)"
+    "unconnected-(U6-NC-PadK3)" "unconnected-(U6-NC-PadK6)" "unconnected-(U6-NC-PadK7)" "unconnected-(U6-NC-PadK10)" "unconnected-(U6-NC-PadK12)" "unconnected-(U6-NC-PadK13)" "unconnected-(U6-NC-PadK14)" "unconnected-(U6-NC-PadL1)"
+    "unconnected-(U6-NC-PadL2)" "unconnected-(U6-NC-PadL3)" "unconnected-(U6-NC-PadL12)" "unconnected-(U6-NC-PadL13)" "unconnected-(U6-NC-PadL14)" "unconnected-(U6-NC-PadM1)" "unconnected-(U6-NC-PadM2)" "unconnected-(U6-NC-PadM3)"
+    "Net-(U6-CLK)" "unconnected-(U6-NC-PadM7)" "unconnected-(U6-NC-PadM8)" "unconnected-(U6-NC-PadM9)" "unconnected-(U6-NC-PadM10)" "unconnected-(U6-NC-PadM11)" "unconnected-(U6-NC-PadM12)" "unconnected-(U6-NC-PadM13)"
+    "unconnected-(U6-NC-PadM14)" "unconnected-(U6-NC-PadN1)" "unconnected-(U6-NC-PadN3)" "unconnected-(U6-NC-PadN6)" "unconnected-(U6-NC-PadN7)" "unconnected-(U6-NC-PadN8)" "unconnected-(U6-NC-PadN9)" "unconnected-(U6-NC-PadN10)"
+    "unconnected-(U6-NC-PadN11)" "unconnected-(U6-NC-PadN12)" "unconnected-(U6-NC-PadN13)" "unconnected-(U6-NC-PadN14)" "unconnected-(U6-NC-PadP1)" "unconnected-(U6-NC-PadP2)" "unconnected-(U6-NC-PadP7)" "unconnected-(U6-NC-PadP8)"
+    "unconnected-(U6-NC-PadP9)" "unconnected-(U6-NC-PadP10)" "unconnected-(U6-NC-PadP11)" "unconnected-(U6-NC-PadP12)" "unconnected-(U6-NC-PadP13)" "unconnected-(U6-NC-PadP14)" "unconnected-(J2-UTILITY{slash}HEAC+-Pad2)" "Net-(D3-K)"
+    "unconnected-(U8-NC-Pad6)" "unconnected-(U8-NC-Pad7)" "unconnected-(U8-NC-Pad9)" "unconnected-(U8-NC-Pad10)" "Net-(J3-CC1)" "unconnected-(J3-SBU1-PadA8)" "Net-(J3-CC2)" "unconnected-(J3-SBU2-PadB8)"
+    "Net-(D1-K)" "Net-(D1-A)" "Net-(J1-CLK)" "Net-(U2-ZQ)" "Net-(U2-ZQ1)"
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 100.0)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class USB
+    "D-" D+ "D-_2" "D+_2" "D-_3" "D+_3" "D-_1" "D+_1"
+    "unconnected-(D5-VDD-Pad4)"
+    (clearance_class USB)
+    (via_rule USB)
+    (rule
+      (width 103.0)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_DATA_HB,DDR3_OTHER"
+    /DRAM/SDQM0
+    (clearance_class "DDR3_DATA_HB,DDR3_OTHER")
+    (via_rule "DDR3_DATA_HB,DDR3_OTHER")
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_DIFF"
+    /DRAM/SDQS1P /DRAM/SDQS0N /DRAM/SDQS1N /DRAM/SDQS0P /DRAM/SCKP /DRAM/SDQS2N /DRAM/SDQS3N /DRAM/SCKN
+    /DRAM/SDQS2P /DRAM/SDQS3P
+    (clearance_class "DDR3_DIFF")
+    (via_rule "DDR3_DIFF")
+    (rule
+      (width 90.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_OTHER"
+    /DRAM/SWE /DRAM/SRST /DRAM/SCAS /DRAM/SBA1 /DRAM/SRAS /DRAM/SCS1 /DRAM/SBA0 /DRAM/SDQM3
+    /DRAM/SODT0 /DRAM/SODT1 /DRAM/SCKE1 /DRAM/SCS0 /DRAM/SDQM2 /DRAM/SBA2 /DRAM/SCKE0
+    (clearance_class "DDR3_OTHER")
+    (via_rule "DDR3_OTHER")
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_ADDR"
+    /DRAM/SA9 /DRAM/SA4 /DRAM/SA1 /DRAM/SA14 /DRAM/SA11 /DRAM/SA13 /DRAM/SA0 /DRAM/SA12
+    /DRAM/SA3 /DRAM/SA5 /DRAM/SA7 /DRAM/SA15 /DRAM/SA2 /DRAM/SA6 /DRAM/SA10 /DRAM/SA8
+    (clearance_class "DDR3_ADDR")
+    (via_rule "DDR3_ADDR")
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class EMMC,Default
+    "/IO1/DATA-STROBE" "/IO1/EMMC_RSTN" "/IO1/EMMC_CLK" "/IO1/EMMC_CMD" /IO1/DAT0 /IO1/DAT1 /IO1/DAT2 /IO1/DAT3
+    /IO1/DAT4 /IO1/DAT5 /IO1/DAT6 /IO1/DAT7
+    (clearance_class EMMC,Default)
+    (via_rule EMMC,Default)
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_DATA_HB,Default"
+    /DRAM/DQ9 /DRAM/DQ11 /DRAM/DQ12 /DRAM/DQ8 /DRAM/DQ15 /DRAM/DQ13 /DRAM/DQ14 /DRAM/DQ10
+    (clearance_class "DDR3_DATA_HB,Default")
+    (via_rule "DDR3_DATA_HB,Default")
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_DATA_LB,DDR3_OTHER"
+    /DRAM/SDQM1
+    (clearance_class "DDR3_DATA_LB,DDR3_OTHER")
+    (via_rule "DDR3_DATA_LB,DDR3_OTHER")
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class "DDR3_DATA_LB,Default"
+    /DRAM/DQ7 /DRAM/DQ4 /DRAM/DQ2 /DRAM/DQ1 /DRAM/DQ6 /DRAM/DQ0 /DRAM/DQ5 /DRAM/DQ3
+    (clearance_class "DDR3_DATA_LB,Default")
+    (via_rule "DDR3_DATA_LB,Default")
+    (rule
+      (width 92.2)
+    )
+    (circuit 
+      (use_layer F.Cu In2.Cu In3.Cu In4.Cu In5.Cu B.Cu)
+    )
+  )
+  (class notrace
+    GND "VCC_DRAM" +3.3V "/POWER/VDD_CPU" "/POWER/VDD_GPU" +1V8 "/POWER/VDD_GPUFB" "/POWER/VDD_CPUFB"
+    VSYS "+5VP_0" VBAT "VCC_SD" "VCC_WIFI" "5V_IN" /IO1/BAT "Net-(U12-VREF)"
+    /DRAM/SVREF
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 100.0)
+    )
+    (circuit 
+      (use_layer)
+    )
+  )
+)

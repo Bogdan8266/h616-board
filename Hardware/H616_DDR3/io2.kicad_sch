@@ -9716,12 +9716,12 @@
 		(uuid "630c661a-0378-4a90-ae34-4ea607b7368d")
 	)
 	(label "CK-"
-		(at 115.57 55.88 0)
+		(at 86.36 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "71228a56-20bc-4dbd-974a-97598996040c")
 	)
@@ -9746,12 +9746,12 @@
 		(uuid "73a679db-6201-473a-acd7-cc114b8a1b99")
 	)
 	(label "D0+"
-		(at 86.36 50.8 180)
+		(at 115.57 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "77eaef19-616c-48f1-9b9e-cdbbf62de09c")
 	)
@@ -9776,12 +9776,12 @@
 		(uuid "7b03335e-6cb0-43b3-a30b-4bd6e0a95b75")
 	)
 	(label "D0-"
-		(at 86.36 55.88 180)
+		(at 115.57 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "7b219427-4c09-4838-8eb3-d5a3f607902b")
 	)
@@ -9826,12 +9826,12 @@
 		(uuid "9565cceb-635c-446e-86d1-b89c23585bd7")
 	)
 	(label "CK+"
-		(at 115.57 50.8 0)
+		(at 86.36 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "9976be1e-bf0d-4e8f-8111-ab1c869fadcd")
 	)
@@ -13318,7 +13318,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Video:HDMI_Micro-D_Molex_46765-1xxx"
+		(property "Footprint" "Connector_Video:HDMI_Micro-D_Molex_46765-0xxx"
 			(at 70.485 107.95 0)
 			(hide yes)
 			(show_name no)
