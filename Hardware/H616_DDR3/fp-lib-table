@@ -3,4 +3,5 @@
 	(lib (name "projectlib") (type "KiCad") (uri "${KIPRJMOD}/projectlib.pretty") (options "") (descr ""))
 	(lib (name "JLCImport") (type "KiCad") (uri "${KIPRJMOD}/JLCImport.pretty") (options "") (descr ""))
 	(lib (name "HDR") (type "KiCad") (uri "${KIPRJMOD}/HDR.pretty") (options "") (descr ""))
+	(lib (name "bt") (type "KiCad") (uri "${KIPRJMOD}/bodya.pretty/bt.pretty") (options "") (descr ""))
 )

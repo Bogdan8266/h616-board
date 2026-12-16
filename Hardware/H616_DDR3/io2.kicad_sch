@@ -9496,7 +9496,7 @@
 		(uuid "03ae8250-4094-4dc0-8e51-b23a0658a06f")
 	)
 	(label "D2+"
-		(at 29.21 52.07 180)
+		(at 29.21 57.15 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9526,7 +9526,7 @@
 		(uuid "04820ff6-8031-41fe-8a3e-24ba476367a6")
 	)
 	(label "D2-"
-		(at 29.21 57.15 180)
+		(at 29.21 52.07 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15167,7 +15167,7 @@
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
