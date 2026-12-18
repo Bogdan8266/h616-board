@@ -13576,6 +13576,10 @@
 		(uuid "2aefb618-e6bb-4f85-8d93-7577810e671d")
 	)
 	(no_connect
+		(at 127 148.59)
+		(uuid "2cd7d437-d764-462c-8def-886b44da6917")
+	)
+	(no_connect
 		(at 127 156.21)
 		(uuid "3f8f5a64-5e79-4730-9c55-50a9ff21e047")
 	)
@@ -13584,12 +13588,12 @@
 		(uuid "578734b8-e55c-4782-9b5a-3bafdbd4681b")
 	)
 	(no_connect
-		(at 127 161.29)
-		(uuid "5985e32d-8be9-4771-91f3-15df7c45090c")
-	)
-	(no_connect
 		(at 154.94 118.11)
 		(uuid "59ac7cd2-2a83-46e0-8e3a-83678ba062f5")
+	)
+	(no_connect
+		(at 173.99 52.07)
+		(uuid "7d4a818a-b6cc-4102-b0ea-55bc63316c95")
 	)
 	(wire
 		(pts
@@ -14343,7 +14347,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 52.07) (xy 154.94 52.07)
+			(xy 173.99 52.07) (xy 154.94 52.07)
 		)
 		(stroke
 			(width 0)
@@ -14540,6 +14544,16 @@
 			(type default)
 		)
 		(uuid "9c2f5dae-6772-4029-b245-273db19c90ac")
+	)
+	(wire
+		(pts
+			(xy 246.38 175.26) (xy 255.27 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d9987e6-e520-4386-8915-d333a951fd1d")
 	)
 	(wire
 		(pts
@@ -15091,16 +15105,6 @@
 		)
 		(uuid "09732ed1-c55d-4c43-a35a-81420f5882c9")
 	)
-	(label "PG13"
-		(at 127 148.59 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0992dbe5-d01e-42a2-b35e-eb8e441718a4")
-	)
 	(label "PG7"
 		(at 303.53 158.75 0)
 		(effects
@@ -15182,7 +15186,7 @@
 		(uuid "17b52d64-0a2b-46d7-bb34-a090fea3fb40")
 	)
 	(label "PG13"
-		(at 255.27 175.26 180)
+		(at 246.38 175.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15491,6 +15495,16 @@
 		)
 		(uuid "4b9e9522-378e-4dcc-9777-7319a0bd6bd4")
 	)
+	(label "PG13"
+		(at 127 161.29 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4d11f496-6f88-48ab-afee-487b66b9157f")
+	)
 	(label "PI1"
 		(at 161.29 80.01 0)
 		(effects
@@ -15700,16 +15714,6 @@
 			(justify left bottom)
 		)
 		(uuid "8120d522-526b-481b-9d2f-c66d00fa3db3")
-	)
-	(label "PH2"
-		(at 157.48 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "81e5dc80-d754-459a-931f-c8d61dea6700")
 	)
 	(label "PG10"
 		(at 127 140.97 180)
