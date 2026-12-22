@@ -82,8 +82,8 @@
           ""
         ],
         [
-          "skew_out_of_range|113007622|52375000|05209ac8-9528-4417-b77f-81728339864f|00000000-0000-0000-0000-000000000000",
-          "резитор розбив на дві мережі"
+          "skew_out_of_range|113007622|52375000|f5d38cd7-500c-4caa-8652-bd4d7fd421c8|00000000-0000-0000-0000-000000000000",
+          ""
         ]
       ],
       "meta": {
@@ -134,8 +134,8 @@
         "silk_over_copper": "ignore",
         "silk_overlap": "ignore",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "ignore",
-        "starved_thermal": "ignore",
+        "solder_mask_bridge": "error",
+        "starved_thermal": "error",
         "text_height": "ignore",
         "text_on_edge_cuts": "error",
         "text_thickness": "ignore",
@@ -165,9 +165,9 @@
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
-        "min_silk_clearance": 0.1,
-        "min_text_height": 0.12,
-        "min_text_thickness": 0.08,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.1,
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.09,
         "min_via_annular_width": 0.05,
@@ -233,6 +233,7 @@
         0.11,
         0.12,
         0.14,
+        0.155,
         0.16,
         0.2,
         0.3,
@@ -962,7 +963,7 @@
         "uuid": "44f68964-8d75-4db0-b784-705712e148bc"
       }
     ],
-    "used_designators": "#PWR16,#PWR42,#PWR46,#PWR55-58,#PWR86-98,#PWR100-197,#PWR200-225,AE1,BT1,C27,C65-118,D3-6,H1-4,J2-6,L6-11,Q1-3,R12-13,R21-58,RN1-3,SW1-2,U4-14",
+    "used_designators": "#PWR16,#PWR42,#PWR46,#PWR55-58,#PWR86-197,#PWR200-228,AE1,BT1,C27,C65-119,D3-6,H1-4,J2-6,L6-11,Q1-5,R12-13,R21-60,RN1-3,SW1-2,U4-14",
     "variants": []
   },
   "sheets": [

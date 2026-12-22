@@ -11788,277 +11788,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "LED:SK6805"
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 5.08 5.715 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right bottom)
-				)
-			)
-			(property "Value" "SK6805"
-				(at 1.27 -5.715 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Footprint" "LED_SMD:LED_SK6805_PLCC4_2.4x2.7mm_P1.3mm"
-				(at 1.27 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
-				(at 2.54 -9.525 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Description" "RGB LED with integrated controller"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "RGB LED NeoPixel Nano addressable"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "LED*SK6805*PLCC*2.4x2.7mm*P1.3mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SK6805_0_0"
-				(text "RGB"
-					(at 2.286 -4.191 0)
-					(effects
-						(font
-							(size 0.762 0.762)
-						)
-					)
-				)
-			)
-			(symbol "SK6805_0_1"
-				(polyline
-					(pts
-						(xy 1.27 -2.54) (xy 1.778 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -3.556) (xy 1.778 -3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.286 -1.524) (xy 1.27 -2.54) (xy 1.27 -2.032)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.286 -2.54) (xy 1.27 -3.556) (xy 1.27 -3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.683 -1.016) (xy 3.683 -3.556) (xy 3.683 -4.064)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 4.699 -1.524) (xy 2.667 -1.524) (xy 3.683 -3.556) (xy 4.699 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 4.699 -3.556) (xy 2.667 -3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 5.08 5.08)
-					(end -5.08 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "SK6805_1_1"
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "DOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "DIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 7.62 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Power_Protection:D3V3XA4B10LP"
 			(pin_names
 				(offset 0)
@@ -13500,7 +13229,7 @@
 		)
 	)
 	(junction
-		(at 240.03 171.45)
+		(at 219.71 171.45)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "012eece5-5434-4dec-a45a-e644c5d39557")
@@ -13713,6 +13442,16 @@
 	)
 	(wire
 		(pts
+			(xy 370.84 116.84) (xy 372.11 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "152a614a-5fdc-4db0-8569-89f66e03c6ae")
+	)
+	(wire
+		(pts
 			(xy 40.64 115.57) (xy 44.45 115.57)
 		)
 		(stroke
@@ -13820,6 +13559,16 @@
 			(type default)
 		)
 		(uuid "235adb4d-8bdb-4435-8395-442e55343b90")
+	)
+	(wire
+		(pts
+			(xy 243.84 167.64) (xy 241.3 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "254c4e9d-e7c9-43c3-8caf-c76a4e4ee022")
 	)
 	(wire
 		(pts
@@ -14163,7 +13912,7 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 168.91) (xy 240.03 171.45)
+			(xy 219.71 168.91) (xy 219.71 171.45)
 		)
 		(stroke
 			(width 0)
@@ -14183,7 +13932,7 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 171.45) (xy 240.03 173.99)
+			(xy 219.71 171.45) (xy 219.71 173.99)
 		)
 		(stroke
 			(width 0)
@@ -14523,6 +14272,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 167.64) (xy 255.27 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "938f2e9f-7852-4ac8-96e7-16ba897e823a")
+	)
+	(wire
+		(pts
 			(xy 384.81 176.53) (xy 383.54 176.53)
 		)
 		(stroke
@@ -14563,7 +14322,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 175.26) (xy 255.27 175.26)
+			(xy 248.92 175.26) (xy 255.27 175.26)
 		)
 		(stroke
 			(width 0)
@@ -14723,7 +14482,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 168.91) (xy 232.41 173.99)
+			(xy 212.09 168.91) (xy 212.09 173.99)
 		)
 		(stroke
 			(width 0)
@@ -14760,6 +14519,16 @@
 			(type default)
 		)
 		(uuid "cdb1e359-fc85-4244-b94b-ca2deec654ac")
+	)
+	(wire
+		(pts
+			(xy 370.84 114.3) (xy 372.11 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce35b199-87b5-4f35-94e6-2f7ba2f18f67")
 	)
 	(wire
 		(pts
@@ -15192,7 +14961,7 @@
 		(uuid "17b52d64-0a2b-46d7-bb34-a090fea3fb40")
 	)
 	(label "PG13"
-		(at 246.38 175.26 180)
+		(at 248.92 175.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16547,6 +16316,30 @@
 			)
 		)
 	)
+	(global_label "+5VP_0"
+		(shape input)
+		(at 370.84 114.3 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "437bacc1-439f-4bfb-8d51-5aefcd076762")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 360.5372 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "D+"
 		(shape input)
 		(at 386.08 208.28 0)
@@ -16813,6 +16606,30 @@
 	)
 	(global_label "+5VP_0"
 		(shape input)
+		(at 370.84 116.84 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "98dc6fe6-51f0-4672-bf0f-47f338160b5f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 360.5372 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "+5VP_0"
+		(shape input)
 		(at 372.11 121.92 180)
 		(fields_autoplaced yes)
 		(effects
@@ -16955,54 +16772,6 @@
 			)
 		)
 	)
-	(global_label "5V_IN"
-		(shape input)
-		(at 372.11 114.3 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d86dc73e-7537-411d-b9f1-388a332eb3e0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 363.9238 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "5V_IN"
-		(shape input)
-		(at 372.11 116.84 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e47ae64d-ae8a-494e-9313-ec91a53cc34a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 363.9238 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "VCC_SD"
 		(shape input)
 		(at 318.77 38.1 90)
@@ -17077,7 +16846,7 @@
 	)
 	(global_label "VCC_WIFI"
 		(shape input)
-		(at 232.41 171.45 180)
+		(at 212.09 171.45 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -17087,7 +16856,31 @@
 		)
 		(uuid "fa8a4962-c394-44b3-9648-9964c8ce5c3e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 221.079 171.45 0)
+			(at 200.759 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "REFCLK"
+		(shape input)
+		(at 241.3 167.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fac696bb-81bc-47d5-bdab-61c0dd0cf209")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.2391 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17131,7 +16924,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 233.68 150.622 90)
 			(hide yes)
 			(show_name no)
@@ -20780,7 +20573,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 236.22 168.91 90)
+		(at 215.9 168.91 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20791,7 +20584,7 @@
 		(fields_autoplaced yes)
 		(uuid "4e8d2747-f103-44d1-825f-2e9f88d9e2d5")
 		(property "Reference" "C89"
-			(at 236.22 161.29 90)
+			(at 215.9 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20801,7 +20594,7 @@
 			)
 		)
 		(property "Value" "10n"
-			(at 236.22 163.83 90)
+			(at 215.9 163.83 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20811,7 +20604,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 240.03 167.9448 0)
+			(at 219.71 167.9448 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20822,7 +20615,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 168.91 0)
+			(at 215.9 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20833,7 +20626,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 168.91 0)
+			(at 215.9 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21334,6 +21127,86 @@
 			(project "H616_devboard"
 				(path "/44f68964-8d75-4db0-b784-705712e148bc/2e182087-17c9-4f42-b165-52dadf9ce5a4"
 					(reference "#PWR050")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 247.65 167.64 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "59f9b8e7-b50d-4fa4-ac88-44f190cd8d79")
+		(property "Reference" "R59"
+			(at 247.65 161.29 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 247.65 163.83 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+			(at 247.65 165.862 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 247.65 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 247.65 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e2da3ba7-192c-4c8c-b5ff-d6d4603aa865")
+		)
+		(pin "2"
+			(uuid "6d22ef5a-7fd0-4d92-923e-d90597640a33")
+		)
+		(instances
+			(project "H616_devboard"
+				(path "/44f68964-8d75-4db0-b784-705712e148bc/2e182087-17c9-4f42-b165-52dadf9ce5a4"
+					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -23563,7 +23436,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 236.22 173.99 270)
+		(at 215.9 173.99 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23574,7 +23447,7 @@
 		(fields_autoplaced yes)
 		(uuid "845bcf3d-064e-4deb-bb92-f775634951bb")
 		(property "Reference" "C90"
-			(at 236.22 166.37 90)
+			(at 215.9 166.37 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23584,7 +23457,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 236.22 168.91 90)
+			(at 215.9 168.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23594,7 +23467,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 232.41 174.9552 0)
+			(at 212.09 174.9552 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23605,7 +23478,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 173.99 0)
+			(at 215.9 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23616,7 +23489,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 173.99 0)
+			(at 215.9 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27004,7 +26877,7 @@
 	(symbol
 		(lib_name "GND_2")
 		(lib_id "power:GND")
-		(at 240.03 171.45 90)
+		(at 219.71 171.45 90)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -27016,7 +26889,7 @@
 		(fields_autoplaced yes)
 		(uuid "d06d56f1-31b3-46b2-805d-e5f18deb0995")
 		(property "Reference" "#PWR0180"
-			(at 246.38 171.45 0)
+			(at 226.06 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27027,7 +26900,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 243.84 171.4499 90)
+			(at 223.52 171.4499 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27038,7 +26911,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 240.03 171.45 0)
+			(at 219.71 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27049,7 +26922,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 240.03 171.45 0)
+			(at 219.71 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27060,7 +26933,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 240.03 171.45 0)
+			(at 219.71 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28611,94 +28484,6 @@
 			(project "H616_devboard"
 				(path "/44f68964-8d75-4db0-b784-705712e148bc/2e182087-17c9-4f42-b165-52dadf9ce5a4"
 					(reference "#PWR0147")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LED:SK6805")
-		(at 167.64 181.61 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "eaedc4a6-a062-4db4-847f-71ca17d8bea5")
-		(property "Reference" "D5"
-			(at 177.8 175.1898 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SK6805"
-			(at 177.8 177.7298 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_SK6805_PLCC4_2.4x2.7mm_P1.3mm"
-			(at 168.91 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
-			(at 170.18 191.135 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "RGB LED with integrated controller"
-			(at 167.64 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d2547cdc-34a5-40d6-abb0-3689a629792d")
-		)
-		(pin "2"
-			(uuid "0752cf29-97e8-41e5-9980-8983255f0f8a")
-		)
-		(pin "3"
-			(uuid "7c824863-c538-4177-879d-06f36cb0465e")
-		)
-		(pin "4"
-			(uuid "7b8388ab-f717-426f-b926-509734986569")
-		)
-		(instances
-			(project "H616_devboard"
-				(path "/44f68964-8d75-4db0-b784-705712e148bc/2e182087-17c9-4f42-b165-52dadf9ce5a4"
-					(reference "D5")
 					(unit 1)
 				)
 			)
