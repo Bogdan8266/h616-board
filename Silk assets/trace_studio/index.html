@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>H616 Silkscreen Trace & Meander Studio</title>
+<style>
+  :root {
+    --bg: #111417;
+    --panel: #191e23;
+    --panel-2: #222931;
+    --border: #2e3742;
+    --text: #e6ecf2;
+    --muted: #8b98a8;
+    --accent: #38c172;
+    --accent-2: #3b9eff;
+    --danger: #e55353;
+    --warn: #f0ad4e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+  }
+  .app { display: grid; grid-template-columns: 1fr 360px; height: 100vh; }
+  .main { display: flex; flex-direction: column; min-width: 0; background: #0c0f12; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border);
+  }
+  .sep { width: 1px; height: 22px; background: var(--border); margin: 0 3px; }
+  .btn {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 9px; font-size: 12px; cursor: pointer; user-select: none;
+  }
+  .btn:hover { background: #2c3540; border-color: #465363; }
+  .btn.active { background: #1e3b2b; border-color: var(--accent); color: #b9f5d0; }
+  .btn.active-blue { background: #1a334d; border-color: var(--accent-2); color: #b7dbff; }
+  .btn.active-red { background: #472022; border-color: var(--danger); color: #ffc4c4; }
+  .btn.primary { background: var(--accent); color: #0b1910; border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { background: #45d180; }
+  label.chk {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    padding: 3px 5px; border-radius: 5px;
+  }
+  label.chk:hover { background: var(--panel-2); color: var(--text); }
+  .canvas-wrap {
+    position: relative; flex: 1; overflow: hidden;
+    background-image:
+      linear-gradient(45deg, #15191d 25%, transparent 25%),
+      linear-gradient(-45deg, #15191d 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #15191d 75%),
+      linear-gradient(-45deg, transparent 75%, #15191d 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  }
+  #view { display: block; width: 100%; height: 100%; cursor: default; }
+  .hud {
+    position: absolute; left: 10px; bottom: 10px;
+    background: rgba(17,20,23,0.85); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 9px; font-size: 11px; color: var(--muted);
+    pointer-events: none;
+  }
+  .status {
+    position: absolute; right: 10px; bottom: 10px;
+    background: rgba(17,20,23,0.85); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 9px; font-size: 11px; color: #a7f3c6;
+    pointer-events: none;
+  }
+  .warn-badge { color: #ffcc66 !important; border-color: #8f631d !important; }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    overflow-y: auto; padding: 10px 12px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sidebar h1 {
+    font-size: 15px; margin: 2px 0 0; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sidebar h1 span { font-size: 11px; font-weight: 400; color: var(--muted); }
+  details {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px;
+  }
+  summary {
+    cursor: pointer; font-weight: 600; font-size: 12.5px;
+    padding: 2px 0; user-select: none; color: #f0f4f8;
+  }
+  .section-body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .ctrl { display: flex; flex-direction: column; gap: 2px; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); }
+  .ctrl-head b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; cursor: pointer; }
+  input[type="number"] {
+    width: 78px; background: #14181c; color: var(--text);
+    border: 1px solid var(--border); border-radius: 4px; padding: 3px 6px;
+  }
+  select.btn { width: 100%; text-align: left; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .row > .btn { flex: 1; text-align: center; }
+  .hint { font-size: 11px; color: var(--muted); line-height: 1.35; }
+  .export-bar {
+    display: flex; flex-direction: column; gap: 6px;
+    position: sticky; bottom: 0; background: var(--panel);
+    padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .keep-list { display: flex; flex-direction: column; gap: 4px; max-height: 110px; overflow-y: auto; }
+  .keep-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #171c21; border: 1px solid var(--border); border-radius: 4px;
+    padding: 3px 7px; font-size: 11px; color: #f1a7a7;
+  }
+  .keep-item button {
+    background: none; border: none; color: #ff7b7b; cursor: pointer; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="main">
+    <div class="toolbar">
+      <button class="btn active" id="toolZone" data-tool="zone">⬚ Зона доріжок</button>
+      <button class="btn" id="toolKeep" data-tool="keep">🚫 Не малювати</button>
+      <button class="btn" id="toolPan" data-tool="pan">✋ Рух</button>
+      <div class="sep"></div>
+      <button class="btn" id="presetDDR">DDR3 ↔ H616</button>
+      <button class="btn" id="presetEMMC">H616 ↔ eMMC</button>
+      <button class="btn" id="zoomDDR">Зум DDR3</button>
+      <button class="btn" id="fitBtn">Вся плата</button>
+      <div class="sep"></div>
+      <select id="viewMode" class="btn" style="width:auto;padding-right:4px;">
+        <option value="pcb">Вигляд: Зелена плата</option>
+        <option value="bw">Вигляд: Ч/Б</option>
+        <option value="only">Тільки доріжки</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="showFront" checked /> Front-4</label>
+      <label class="chk"><input type="checkbox" id="showGuides" checked /> Рамки</label>
+    </div>
+
+    <div class="canvas-wrap" id="wrap">
+      <canvas id="view"></canvas>
+      <div class="hud">Тягни кути/краї зеленої рамки • В режимі «🚫 Не малювати» малюй прямокутники-вирізи • Колесо — зум • СКМ / Space — рух</div>
+      <div class="status" id="status">Готово</div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h1>Trace Studio <span>Front-4 • 1287 DPI</span></h1>
+
+    <details open>
+      <summary>⬚ Область і відступи (де малювати)</summary>
+      <div class="section-body">
+        <div class="row">
+          <button class="btn active" id="orientH">←→ Горизонтально</button>
+          <button class="btn" id="orientV">↑↓ Вертикально</button>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Відступ зверху</span><b id="v_padTop">0.60 мм</b></div>
+          <input type="range" id="padTop" min="0" max="6" step="0.05" value="0.60" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Відступ знизу</span><b id="v_padBot">0.60 мм</b></div>
+          <input type="range" id="padBot" min="0" max="6" step="0.05" value="0.60" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Відступ зліва</span><b id="v_padLeft">0.00 мм</b></div>
+          <input type="range" id="padLeft" min="0" max="5" step="0.05" value="0.00" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Відступ справа</span><b id="v_padRight">0.00 мм</b></div>
+          <input type="range" id="padRight" min="0" max="5" step="0.05" value="0.00" />
+        </div>
+        <div class="row" style="justify-content:space-between;">
+          <span class="hint">Зони «не малювати»:</span>
+          <button class="btn" id="clearKeepBtn" style="flex:0 0 auto;padding:3px 8px;">Очистити всі</button>
+        </div>
+        <div class="keep-list" id="keepList"></div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>〰 Доріжки та інтервали</summary>
+      <div class="section-body">
+        <div class="row">
+          <span class="hint">Seed:</span>
+          <input type="number" id="seed" value="42" step="1" />
+          <button class="btn" id="randSeedBtn">🎲 Новий варіант</button>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Кількість доріжок</span><b id="v_count">7</b></div>
+          <input type="range" id="count" min="1" max="32" step="1" value="7" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Товщина доріжки (JLCPCB ≥ 0.15)</span><b id="v_traceW">0.22 мм</b></div>
+          <input type="range" id="traceW" min="0.10" max="0.80" step="0.01" value="0.22" />
+        </div>
+        <label class="chk"><input type="checkbox" id="autoFit" checked /> Авто-розподіл рівномірно по зоні</label>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Крок (Pitch, коли вимк. авто)</span><b id="v_pitch">0.90 мм</b></div>
+          <input type="range" id="pitch" min="0.30" max="3.00" step="0.02" value="0.90" />
+        </div>
+        <label class="chk"><input type="checkbox" id="diffPairs" /> Режим дифференційних пар (по 2)</label>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Зазор усередині диф. пари</span><b id="v_pairGap">0.22 мм</b></div>
+          <input type="range" id="pairGap" min="0.12" max="1.00" step="0.01" value="0.22" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Кінці доріжок (Line Cap)</span></div>
+          <select id="capStyle" class="btn">
+            <option value="round">Round (заокруглені)</option>
+            <option value="butt">Butt (рівно обрізані)</option>
+            <option value="square">Square (квадратні)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Декоративні пади / via на кінцях</span></div>
+          <select id="endVia" class="btn">
+            <option value="none">Немає</option>
+            <option value="ring">Кільце (Via)</option>
+            <option value="dot">Точка (Pad)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Діаметр кінцевих via/падів</span><b id="v_viaD">0.46 мм</b></div>
+          <input type="range" id="viaD" min="0.25" max="1.20" step="0.02" value="0.46" />
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>〜 Подовження / Змійки (Meanders)</summary>
+      <div class="section-body">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Стиль хвильок</span></div>
+          <select id="meanderStyle" class="btn">
+            <option value="rounded">Класичні заокруглені U-змійки (KiCad)</option>
+            <option value="chamfer">45° скошені (Техно / DDR)</option>
+            <option value="square">Прямокутні</option>
+            <option value="sine">Плавна синусоїда</option>
+            <option value="mixed">Мікс (різні на кожній)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Шанс змійки на доріжці</span><b id="v_mProb">75%</b></div>
+          <input type="range" id="mProb" min="0" max="100" step="1" value="75" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Амплітуда / висота петлі</span><b id="v_mAmp">0.85 мм</b></div>
+          <input type="range" id="mAmp" min="0" max="4.0" step="0.02" value="0.85" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Розбіг висоти (випадковість)</span><b id="v_mAmpVar">35%</b></div>
+          <input type="range" id="mAmpVar" min="0" max="90" step="1" value="35" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Крок / ширина однієї петлі</span><b id="v_mPitch">0.62 мм</b></div>
+          <input type="range" id="mPitch" min="0.28" max="2.50" step="0.02" value="0.62" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Мін. кількість витків</span><b id="v_mMinLoops">2</b></div>
+          <input type="range" id="mMinLoops" min="1" max="14" step="1" value="2" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Макс. кількість витків</span><b id="v_mMaxLoops">6</b></div>
+          <input type="range" id="mMaxLoops" min="1" max="14" step="1" value="6" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Напрямок петель</span></div>
+          <select id="mDir" class="btn">
+            <option value="both">Обидва боки (+/-)</option>
+            <option value="up">Тільки вгору (-Y)</option>
+            <option value="down">Тільки вниз (+Y)</option>
+            <option value="alt">Чергувати по доріжках</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Розташування змійки</span></div>
+          <select id="mPos" class="btn">
+            <option value="random">Випадково в зоні</option>
+            <option value="center">По центру</option>
+            <option value="cascade">Каскадом (сходинки)</option>
+            <option value="left">Ближче до початку</option>
+            <option value="right">Ближче до кінця</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Форма огибаючої (Taper)</span></div>
+          <select id="mTaper" class="btn">
+            <option value="uniform">Рівні витки</option>
+            <option value="bell">Плавно до центру (Bell)</option>
+            <option value="organic">Органічно різні</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Заокруглення кутів (для 45°/Square)</span><b id="v_cornerR">0.12 мм</b></div>
+          <input type="range" id="cornerR" min="0" max="0.60" step="0.01" value="0.12" />
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>⟋ 45° Злами / Dog-legs (як на ескізі)</summary>
+      <div class="section-body">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Шанс діагонального зламу</span><b id="v_jogProb">45%</b></div>
+          <input type="range" id="jogProb" min="0" max="100" step="1" value="45" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Макс. зсув зламу</span><b id="v_jogAmp">0.55 мм</b></div>
+          <input type="range" id="jogAmp" min="0" max="2.50" step="0.02" value="0.55" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>К-сть зламів на доріжці (до)</span><b id="v_jogCount">1</b></div>
+          <input type="range" id="jogCount" min="0" max="3" step="1" value="1" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Випадкова довжина кінців (Jitter)</span><b id="v_endJitter">0.00 мм</b></div>
+          <input type="range" id="endJitter" min="0" max="2.00" step="0.02" value="0.00" />
+        </div>
+      </div>
+    </details>
+
+    <div class="export-bar">
+      <div class="row">
+        <button class="btn primary" id="exportPngBtn">💾 PNG (2721×2672 @ 1287 DPI)</button>
+        <button class="btn" id="exportSvgBtn">⬇ SVG</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="exportComboBtn">PNG + Front-4</button>
+        <button class="btn" id="saveJsonBtn">JSON ↓</button>
+        <button class="btn" id="loadJsonBtn">JSON ↑</button>
+      </div>
+      <input type="file" id="jsonFile" accept=".json" style="display:none;" />
+    </div>
+  </div>
+</div>
+
+<script>
+window.FRONT_META = {"W": 2721, "H": 2672, "DPI": 1286.99, "PPM": 50.669000000000004, "front_b64": "data:image/png;base64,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"};
+</script>
+<script>
+(() => {
+  const M = window.FRONT_META;
+  const W = M.W, H = M.H, DPI = M.DPI, PPM = M.PPM;
+
+  // --- Seeded RNG ---
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // --- PNG pHYs DPI injector ---
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    crcTable[n] = c >>> 0;
+  }
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function injectPngDpi(pngBytes, dpi) {
+    const ppm = Math.round(dpi / 0.0254);
+    const chunk = new Uint8Array(21);
+    const dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9, false);
+    chunk[4] = 0x70; chunk[5] = 0x48; chunk[6] = 0x59; chunk[7] = 0x73;
+    dv.setUint32(8, ppm, false);
+    dv.setUint32(12, ppm, false);
+    chunk[16] = 1;
+    dv.setUint32(17, crc32(chunk.subarray(4, 17)), false);
+    const out = new Uint8Array(pngBytes.length + chunk.length);
+    out.set(pngBytes.subarray(0, 33), 0);
+    out.set(chunk, 33);
+    out.set(pngBytes.subarray(33), 33 + chunk.length);
+    return out;
+  }
+
+  // --- State ---
+  let tool = "zone"; // zone | keep | pan
+  let orient = "h"; // h | v
+  // Default zone: DDR3 <-> H616 gap in Front-4.png px
+  let zone = { x: 1410, y: 470, w: 465, h: 660 };
+  let keepouts = []; // [{x, y, w, h}] in Front-4 px
+  let frontImg = null;
+  let zoom = 1, panX = 0, panY = 0;
+  let isSpace = false, dragState = null;
+
+  const wrap = document.getElementById("wrap");
+  const view = document.getElementById("view");
+  const ctx = view.getContext("2d");
+  const statusEl = document.getElementById("status");
+
+  const RANGE_IDS = [
+    "padTop","padBot","padLeft","padRight","seed","count","traceW","pitch","pairGap","viaD",
+    "mProb","mAmp","mAmpVar","mPitch","mMinLoops","mMaxLoops","cornerR",
+    "jogProb","jogAmp","jogCount","endJitter"
+  ];
+  const SEL_IDS = ["capStyle","endVia","meanderStyle","mDir","mPos","mTaper","viewMode"];
+  const CHK_IDS = ["showFront","showGuides","autoFit","diffPairs"];
+
+  function readParams() {
+    const p = {};
+    for (const id of RANGE_IDS) p[id] = parseFloat(document.getElementById(id).value);
+    for (const id of SEL_IDS) p[id] = document.getElementById(id).value;
+    for (const id of CHK_IDS) p[id] = document.getElementById(id).checked;
+    if (p.mMinLoops > p.mMaxLoops) p.mMaxLoops = p.mMinLoops;
+    return p;
+  }
+
+  function updateLabels() {
+    const g = id => parseFloat(document.getElementById(id).value);
+    const s = (id, t) => { const e = document.getElementById("v_" + id); if (e) e.textContent = t; };
+    s("padTop", g("padTop").toFixed(2) + " мм");
+    s("padBot", g("padBot").toFixed(2) + " мм");
+    s("padLeft", g("padLeft").toFixed(2) + " мм");
+    s("padRight", g("padRight").toFixed(2) + " мм");
+    s("count", Math.round(g("count")));
+    s("traceW", g("traceW").toFixed(2) + " мм");
+    s("pitch", g("pitch").toFixed(2) + " мм");
+    s("pairGap", g("pairGap").toFixed(2) + " мм");
+    s("viaD", g("viaD").toFixed(2) + " мм");
+    s("mProb", Math.round(g("mProb")) + "%");
+    s("mAmp", g("mAmp").toFixed(2) + " мм");
+    s("mAmpVar", Math.round(g("mAmpVar")) + "%");
+    s("mPitch", g("mPitch").toFixed(2) + " мм");
+    s("mMinLoops", Math.round(g("mMinLoops")));
+    s("mMaxLoops", Math.round(g("mMaxLoops")));
+    s("cornerR", g("cornerR").toFixed(2) + " мм");
+    s("jogProb", Math.round(g("jogProb")) + "%");
+    s("jogAmp", g("jogAmp").toFixed(2) + " мм");
+    s("jogCount", Math.round(g("jogCount")));
+    s("endJitter", g("endJitter").toFixed(2) + " мм");
+  }
+
+  // --- Trace generator (in board px coords) ---
+  function generateTraces(p) {
+    const rng = mulberry32(Math.floor(p.seed) * 7919 + 13);
+    const isH = orient === "h";
+    const pt = p.padTop * PPM, pb = p.padBot * PPM, pl = p.padLeft * PPM, pr = p.padRight * PPM;
+
+    const ix = zone.x + pl;
+    const iy = zone.y + pt;
+    const iw = Math.max(10, zone.w - pl - pr);
+    const ih = Math.max(10, zone.h - pt - pb);
+
+    const lenPx = isH ? iw : ih;
+    const spanPx = isH ? ih : iw;
+    const cnt = Math.max(1, Math.round(p.count));
+
+    const pitchPx = p.autoFit
+      ? (cnt > 1 ? spanPx / (cnt - 1) : 0)
+      : p.pitch * PPM;
+    const totalSpan = pitchPx * (cnt - 1);
+    const startT = (spanPx - totalSpan) * 0.5;
+
+    const pairGapPx = p.pairGap * PPM;
+    const traces = [];
+
+    for (let i = 0; i < cnt; i++) {
+      const baseT = startT + i * pitchPx;
+      const jStart = (rng() - 0.5) * 2 * p.endJitter * PPM;
+      const jEnd = (rng() - 0.5) * 2 * p.endJitter * PPM;
+      const s0 = Math.max(0, jStart);
+      const s1 = Math.min(lenPx, lenPx + jEnd);
+      const segLen = Math.max(20, s1 - s0);
+
+      // Decide meanders
+      const hasMeander = (rng() * 100) < p.mProb && p.mAmp > 0.01;
+      let style = p.meanderStyle;
+      if (style === "mixed") {
+        const pool = ["rounded", "chamfer", "square", "sine"];
+        style = pool[Math.floor(rng() * pool.length)];
+      }
+      const mPitchPx = Math.max(6, p.mPitch * PPM);
+      const loops = Math.round(p.mMinLoops + rng() * (p.mMaxLoops - p.mMinLoops));
+      const mWidth = loops * mPitchPx;
+
+      let mStart = s0 + (segLen - mWidth) * 0.5;
+      if (p.mPos === "random") mStart = s0 + Math.max(0, segLen - mWidth) * (0.1 + 0.8 * rng());
+      else if (p.mPos === "left") mStart = s0 + segLen * (0.08 + 0.14 * rng());
+      else if (p.mPos === "right") mStart = s1 - mWidth - segLen * (0.08 + 0.14 * rng());
+      else if (p.mPos === "cascade") {
+        const frac = cnt > 1 ? i / (cnt - 1) : 0.5;
+        mStart = s0 + Math.max(0, segLen - mWidth) * (0.08 + 0.84 * frac);
+      }
+      mStart = Math.max(s0 + 10, Math.min(s1 - mWidth - 10, mStart));
+
+      // Decide direction sign
+      let dir = 1;
+      if (p.mDir === "up") dir = -1;
+      else if (p.mDir === "down") dir = 1;
+      else if (p.mDir === "alt") dir = (i % 2 === 0 ? -1 : 1);
+      else dir = rng() < 0.5 ? -1 : 1;
+
+      const baseAmpPx = p.mAmp * PPM * (1 - (p.mAmpVar / 100) * 0.5 + rng() * (p.mAmpVar / 100));
+
+      // Precompute jogs (45° dog-legs)
+      const jogs = [];
+      const maxJogs = Math.round(p.jogCount);
+      if (maxJogs > 0 && p.jogProb > 0 && p.jogAmp > 0.01) {
+        const nJog = (rng() * 100 < p.jogProb) ? (1 + Math.floor(rng() * maxJogs)) : 0;
+        for (let j = 0; j < nJog; j++) {
+          const jPos = s0 + segLen * (0.12 + 0.76 * rng());
+          // Avoid overlapping directly with meander core
+          if (hasMeander && jPos > mStart - 12 && jPos < mStart + mWidth + 12) continue;
+          const jDy = (rng() < 0.5 ? -1 : 1) * (0.35 + 0.65 * rng()) * p.jogAmp * PPM;
+          jogs.push({ s: jPos, dy: jDy });
+        }
+        jogs.sort((a, b) => a.s - b.s);
+      }
+
+      // Build centerline polyline points in (along, across) coords
+      function buildLine(offsetT) {
+        const pts = [];
+        let curT = baseT + offsetT;
+        let curS = s0;
+        const push = (s, t) => {
+          if (isH) pts.push([ix + s, iy + t]);
+          else pts.push([ix + t, iy + s]);
+        };
+        push(curS, curT);
+
+        // Build events: jogs + meander
+        const events = [];
+        for (const jg of jogs) events.push({ kind: "jog", s: jg.s, dy: jg.dy });
+        if (hasMeander && mWidth < segLen - 16) events.push({ kind: "meander", s: mStart });
+        events.sort((a, b) => a.s - b.s);
+
+        for (const ev of events) {
+          if (ev.kind === "jog") {
+            const absD = Math.abs(ev.dy);
+            const js = Math.max(curS + 4, ev.s - absD * 0.5);
+            if (js + absD < s1 - 4) {
+              push(js, curT);
+              curT += ev.dy;
+              curS = js + absD;
+              push(curS, curT);
+            }
+          } else {
+            const ms = Math.max(curS + 6, ev.s);
+            if (ms + mWidth > s1 - 6) continue;
+            push(ms, curT);
+            const rHalf = mPitchPx * 0.5;
+            if (style === "sine") {
+              const steps = loops * 20;
+              for (let k = 1; k <= steps; k++) {
+                const u = k / steps;
+                const s = ms + u * mWidth;
+                let env = 1;
+                if (p.mTaper === "bell") env = Math.sin(u * Math.PI);
+                else if (p.mTaper === "organic") env = 0.6 + 0.4 * Math.sin(u * Math.PI * (1 + (i % 3)));
+                const t = curT + dir * Math.sin(u * loops * Math.PI * 2) * baseAmpPx * env;
+                push(s, t);
+              }
+            } else {
+              for (let lp = 0; lp < loops; lp++) {
+                const u = (lp + 0.5) / loops;
+                let env = 1;
+                if (p.mTaper === "bell") env = 0.35 + 0.65 * Math.sin(u * Math.PI);
+                else if (p.mTaper === "organic") env = 0.55 + 0.45 * rng();
+                const amp = baseAmpPx * env;
+                const d = (p.mDir === "both" ? (lp % 2 === 0 ? dir : -dir) : dir);
+                const x0 = ms + lp * mPitchPx;
+                const x1 = x0 + mPitchPx;
+                const yt = curT + d * amp;
+
+                if (style === "rounded") {
+                  const rad = Math.min(rHalf, Math.abs(amp) * 0.9);
+                  const xm = (x0 + x1) * 0.5;
+                  push(x0, curT);
+                  push(x0, yt - d * rad);
+                  const segs = 8;
+                  for (let k = 1; k < segs; k++) {
+                    const ang = Math.PI + (k / segs) * Math.PI;
+                    const ax = xm + Math.cos(ang) * rad;
+                    const ay = (yt - d * rad) + d * Math.sin(ang) * (-rad);
+                    push(ax, ay);
+                  }
+                  push(x1, yt - d * rad);
+                  push(x1, curT);
+                } else if (style === "chamfer") {
+                  const ch = Math.min(mPitchPx * 0.32, Math.abs(amp) * 0.42);
+                  push(x0, curT);
+                  push(x0, yt - d * ch);
+                  push(x0 + ch, yt);
+                  push(x1 - ch, yt);
+                  push(x1, yt - d * ch);
+                  push(x1, curT);
+                } else {
+                  // square with slight corner chamfer if cornerR > 0
+                  const ch = Math.min(p.cornerR * PPM, mPitchPx * 0.3, Math.abs(amp) * 0.4);
+                  push(x0, curT);
+                  if (ch > 0.5) {
+                    push(x0, yt - d * ch);
+                    push(x0 + ch, yt);
+                    push(x1 - ch, yt);
+                    push(x1, yt - d * ch);
+                  } else {
+                    push(x0, yt);
+                    push(x1, yt);
+                  }
+                  push(x1, curT);
+                }
+              }
+            }
+            curS = ms + mWidth;
+          }
+        }
+        push(s1, curT);
+        return pts;
+      }
+
+      if (p.diffPairs) {
+        const half = (pairGapPx + p.traceW * PPM) * 0.5;
+        traces.push(buildLine(-half));
+        traces.push(buildLine(+half));
+      } else {
+        traces.push(buildLine(0));
+      }
+    }
+    return { traces, pitchPx, cnt };
+  }
+
+  // --- Draw traces to a 2D context ---
+  function drawTracesToCtx(c, p, traces, color, bgClear) {
+    c.save();
+    c.lineWidth = p.traceW * PPM;
+    c.lineCap = p.capStyle;
+    c.lineJoin = p.capStyle === "round" ? "round" : "miter";
+    c.strokeStyle = color;
+    for (const pts of traces) {
+      if (pts.length < 2) continue;
+      c.beginPath();
+      c.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+      c.stroke();
+    }
+    if (p.endVia !== "none") {
+      const r = p.viaD * PPM * 0.5;
+      for (const pts of traces) {
+        if (pts.length < 2) continue;
+        for (const pt of [pts[0], pts[pts.length - 1]]) {
+          c.beginPath();
+          c.arc(pt[0], pt[1], r, 0, Math.PI * 2);
+          if (p.endVia === "dot") {
+            c.fillStyle = color;
+            c.fill();
+          } else {
+            c.fillStyle = bgClear || "rgba(0,0,0,0)";
+            c.strokeStyle = color;
+            c.lineWidth = Math.max(p.traceW * PPM * 0.75, 0.14 * PPM);
+            c.fill();
+            c.stroke();
+          }
+        }
+      }
+    }
+    c.restore();
+  }
+
+  // --- Main render ---
+  let lastGen = null;
+  function render() {
+    const p = readParams();
+    lastGen = generateTraces(p);
+
+    // Prepare offscreen trace layer for clean keepout subtraction
+    const oc = document.createElement("canvas");
+    oc.width = view.width; oc.height = view.height;
+    const octx = oc.getContext("2d");
+    octx.save();
+    octx.translate(panX, panY);
+    octx.scale(zoom, zoom);
+
+    const silkColor = p.viewMode === "pcb" ? "#f2f6f2" : "#000000";
+    const viaBg = p.viewMode === "pcb" ? "#0e4e26" : "#ffffff";
+    drawTracesToCtx(octx, p, lastGen.traces, silkColor, viaBg);
+
+    // Cut keepouts
+    octx.globalCompositeOperation = "destination-out";
+    octx.fillStyle = "#000";
+    for (const k of keepouts) octx.fillRect(k.x, k.y, k.w, k.h);
+    octx.restore();
+
+    // Draw background
+    ctx.clearRect(0, 0, view.width, view.height);
+    ctx.save();
+    ctx.translate(panX, panY);
+    ctx.scale(zoom, zoom);
+
+    if (p.viewMode === "pcb") {
+      ctx.fillStyle = "#0e4e26";
+      ctx.fillRect(87, 50, 2544, 2544);
+    } else if (p.viewMode === "bw") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (p.showFront && frontImg) {
+      ctx.save();
+      if (p.viewMode === "pcb") {
+        ctx.globalAlpha = 0.52;
+        ctx.filter = "invert(0.15)";
+      } else {
+        ctx.globalAlpha = 0.38;
+      }
+      ctx.drawImage(frontImg, 0, 0, W, H);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Composite traces
+    ctx.drawImage(oc, 0, 0);
+
+    // Guides (active zone box + handles + keepouts)
+    if (p.showGuides) {
+      ctx.save();
+      ctx.translate(panX, panY);
+      ctx.scale(zoom, zoom);
+      const invZ = 1 / zoom;
+
+      // Outer zone rect
+      ctx.strokeStyle = "#38c172";
+      ctx.lineWidth = 2 * invZ;
+      ctx.setLineDash([8 * invZ, 5 * invZ]);
+      ctx.strokeRect(zone.x, zone.y, zone.w, zone.h);
+
+      // Inner padded rect
+      const pt = p.padTop * PPM, pb = p.padBot * PPM, pl = p.padLeft * PPM, pr = p.padRight * PPM;
+      ctx.strokeStyle = "rgba(59, 158, 255, 0.7)";
+      ctx.lineWidth = 1.5 * invZ;
+      ctx.setLineDash([4 * invZ, 4 * invZ]);
+      ctx.strokeRect(zone.x + pl, zone.y + pt, Math.max(0, zone.w - pl - pr), Math.max(0, zone.h - pt - pb));
+      ctx.setLineDash([]);
+
+      // Resize handles
+      const hs = 8 * invZ;
+      const handles = [
+        [zone.x, zone.y], [zone.x + zone.w/2, zone.y], [zone.x + zone.w, zone.y],
+        [zone.x, zone.y + zone.h/2], [zone.x + zone.w, zone.y + zone.h/2],
+        [zone.x, zone.y + zone.h], [zone.x + zone.w/2, zone.y + zone.h], [zone.x + zone.w, zone.y + zone.h]
+      ];
+      ctx.fillStyle = "#38c172";
+      for (const [hx, hy] of handles) ctx.fillRect(hx - hs/2, hy - hs/2, hs, hs);
+
+      // Keepout rects
+      for (const k of keepouts) {
+        ctx.fillStyle = "rgba(229, 83, 83, 0.22)";
+        ctx.fillRect(k.x, k.y, k.w, k.h);
+        ctx.strokeStyle = "#e55353";
+        ctx.lineWidth = 1.6 * invZ;
+        ctx.strokeRect(k.x, k.y, k.w, k.h);
+      }
+
+      // Live drawing preview for keepout
+      if (dragState && dragState.kind === "drawKeep") {
+        const kx = Math.min(dragState.x0, dragState.x1), ky = Math.min(dragState.y0, dragState.y1);
+        const kw = Math.abs(dragState.x1 - dragState.x0), kh = Math.abs(dragState.y1 - dragState.y0);
+        ctx.fillStyle = "rgba(229, 83, 83, 0.30)";
+        ctx.fillRect(kx, ky, kw, kh);
+        ctx.strokeStyle = "#ff8080";
+        ctx.lineWidth = 1.8 * invZ;
+        ctx.strokeRect(kx, ky, kw, kh);
+      }
+      ctx.restore();
+    }
+
+    // Status + clearance readout
+    const pitchMm = lastGen.pitchPx / PPM;
+    const clrMm = p.diffPairs ? p.pairGap : (pitchMm - p.traceW);
+    const lowW = p.traceW < 0.149;
+    const lowClr = lastGen.cnt > 1 && clrMm < 0.149;
+    statusEl.className = "status" + ((lowW || lowClr) ? " warn-badge" : "");
+    statusEl.textContent =
+      `Зона: ${(zone.w/PPM).toFixed(1)}×${(zone.h/PPM).toFixed(1)} мм • ` +
+      `Крок: ${pitchMm.toFixed(2)} мм • Зазор: ${clrMm.toFixed(2)} мм` +
+      (lowW ? " ⚠ W<0.15" : "") + (lowClr ? " ⚠ Зазор<0.15" : "");
+  }
+
+  function refreshKeepList() {
+    const el = document.getElementById("keepList");
+    el.innerHTML = "";
+    keepouts.forEach((k, idx) => {
+      const div = document.createElement("div");
+      div.className = "keep-item";
+      div.innerHTML = `<span>#${idx+1}: ${(k.w/PPM).toFixed(1)}×${(k.h/PPM).toFixed(1)} мм</span>`;
+      const b = document.createElement("button");
+      b.textContent = "×";
+      b.onclick = () => { keepouts.splice(idx, 1); refreshKeepList(); render(); };
+      div.appendChild(b);
+      el.appendChild(div);
+    });
+  }
+
+  // --- Viewport helpers ---
+  function resizeView() {
+    const r = wrap.getBoundingClientRect();
+    view.width = Math.max(10, Math.floor(r.width));
+    view.height = Math.max(10, Math.floor(r.height));
+    render();
+  }
+  function fitRect(rx, ry, rw, rh, pad = 0.90) {
+    const r = wrap.getBoundingClientRect();
+    zoom = Math.min(r.width / rw, r.height / rh) * pad;
+    panX = r.width * 0.5 - (rx + rw * 0.5) * zoom;
+    panY = r.height * 0.5 - (ry + rh * 0.5) * zoom;
+    render();
+  }
+  function screenToBoard(cx, cy) {
+    const r = wrap.getBoundingClientRect();
+    return [(cx - r.left - panX) / zoom, (cy - r.top - panY) / zoom];
+  }
+  function hitHandle(bx, by) {
+    const tol = 12 / zoom;
+    const pts = {
+      nw: [zone.x, zone.y], n: [zone.x + zone.w/2, zone.y], ne: [zone.x + zone.w, zone.y],
+      w: [zone.x, zone.y + zone.h/2], e: [zone.x + zone.w, zone.y + zone.h/2],
+      sw: [zone.x, zone.y + zone.h], s: [zone.x + zone.w/2, zone.y + zone.h], se: [zone.x + zone.w, zone.y + zone.h]
+    };
+    for (const [name, [hx, hy]] of Object.entries(pts)) {
+      if (Math.abs(bx - hx) <= tol && Math.abs(by - hy) <= tol) return name;
+    }
+    if (bx >= zone.x && bx <= zone.x + zone.w && by >= zone.y && by <= zone.y + zone.h) return "move";
+    return null;
+  }
+
+  // --- Mouse interactions ---
+  view.addEventListener("mousedown", e => {
+    const [bx, by] = screenToBoard(e.clientX, e.clientY);
+    if (e.button === 1 || isSpace || tool === "pan") {
+      dragState = { kind: "pan", sx: e.clientX, sy: e.clientY, px: panX, py: panY };
+      return;
+    }
+    if (tool === "keep") {
+      dragState = { kind: "drawKeep", x0: bx, y0: by, x1: bx, y1: by };
+      return;
+    }
+    const h = hitHandle(bx, by);
+    if (h) {
+      dragState = { kind: "zone", mode: h, sx: bx, sy: by, orig: { ...zone } };
+    }
+  });
+  window.addEventListener("mousemove", e => {
+    const [bx, by] = screenToBoard(e.clientX, e.clientY);
+    if (!dragState) {
+      if (tool === "keep") view.style.cursor = "crosshair";
+      else if (tool === "pan" || isSpace) view.style.cursor = "grab";
+      else {
+        const h = hitHandle(bx, by);
+        view.style.cursor = h === "move" ? "move" : (h ? "nwse-resize" : "default");
+      }
+      return;
+    }
+    if (dragState.kind === "pan") {
+      panX = dragState.px + (e.clientX - dragState.sx);
+      panY = dragState.py + (e.clientY - dragState.sy);
+      render();
+    } else if (dragState.kind === "drawKeep") {
+      dragState.x1 = bx; dragState.y1 = by;
+      render();
+    } else if (dragState.kind === "zone") {
+      const dx = bx - dragState.sx, dy = by - dragState.sy;
+      const o = dragState.orig;
+      if (dragState.mode === "move") {
+        zone.x = o.x + dx; zone.y = o.y + dy;
+      } else {
+        let x0 = o.x, y0 = o.y, x1 = o.x + o.w, y1 = o.y + o.h;
+        if (dragState.mode.includes("w")) x0 = Math.min(x1 - 30, o.x + dx);
+        if (dragState.mode.includes("e")) x1 = Math.max(x0 + 30, o.x + o.w + dx);
+        if (dragState.mode.includes("n")) y0 = Math.min(y1 - 30, o.y + dy);
+        if (dragState.mode.includes("s")) y1 = Math.max(y0 + 30, o.y + o.h + dy);
+        zone = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      }
+      render();
+    }
+  });
+  window.addEventListener("mouseup", () => {
+    if (dragState && dragState.kind === "drawKeep") {
+      const kx = Math.min(dragState.x0, dragState.x1), ky = Math.min(dragState.y0, dragState.y1);
+      const kw = Math.abs(dragState.x1 - dragState.x0), kh = Math.abs(dragState.y1 - dragState.y0);
+      if (kw > 8 && kh > 8) { keepouts.push({ x: kx, y: ky, w: kw, h: kh }); refreshKeepList(); }
+    }
+    dragState = null;
+    render();
+  });
+  view.addEventListener("wheel", e => {
+    e.preventDefault();
+    const r = wrap.getBoundingClientRect();
+    const cx = e.clientX - r.left, cy = e.clientY - r.top;
+    const f = e.deltaY < 0 ? 1.15 : 1/1.15;
+    const nz = Math.min(18, Math.max(0.2, zoom * f));
+    panX = cx - (cx - panX) * (nz / zoom);
+    panY = cy - (cy - panY) * (nz / zoom);
+    zoom = nz;
+    render();
+  }, { passive: false });
+  window.addEventListener("keydown", e => { if (e.code === "Space") isSpace = true; });
+  window.addEventListener("keyup", e => { if (e.code === "Space") isSpace = false; });
+  window.addEventListener("resize", resizeView);
+
+  // --- Exports ---
+  function exportPng(withFront) {
+    const p = readParams();
+    const gen = generateTraces(p);
+    const out = document.createElement("canvas");
+    out.width = W; out.height = H;
+    const octx = out.getContext("2d");
+
+    if (withFront && frontImg) {
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, W, H);
+      octx.save(); octx.globalAlpha = 0.45; octx.drawImage(frontImg, 0, 0, W, H); octx.restore();
+    }
+    const layer = document.createElement("canvas");
+    layer.width = W; layer.height = H;
+    const lctx = layer.getContext("2d");
+    drawTracesToCtx(lctx, p, gen.traces, "#000000", "rgba(0,0,0,0)");
+    lctx.globalCompositeOperation = "destination-out";
+    lctx.fillStyle = "#000";
+    for (const k of keepouts) lctx.fillRect(k.x, k.y, k.w, k.h);
+    octx.drawImage(layer, 0, 0);
+
+    out.toBlob(async blob => {
+      const ab = await blob.arrayBuffer();
+      const dpiBytes = injectPngDpi(new Uint8Array(ab), DPI);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([dpiBytes], { type: "image/png" }));
+      a.download = withFront ? "front_traces_preview_1287dpi.png" : "front_traces_1287dpi.png";
+      a.click();
+      statusEl.textContent = `Експортовано ${W}×${H} PNG @ ${Math.round(DPI)} DPI`;
+    }, "image/png");
+  }
+
+  function exportSvg() {
+    const p = readParams();
+    const gen = generateTraces(p);
+    const wMm = (W / PPM).toFixed(4), hMm = (H / PPM).toFixed(4);
+    const sw = (p.traceW * PPM).toFixed(3);
+    const cap = p.capStyle;
+    const join = cap === "round" ? "round" : "miter";
+
+    let maskDef = "";
+    let maskAttr = "";
+    if (keepouts.length) {
+      const rects = keepouts.map(k => `<rect x="${k.x.toFixed(2)}" y="${k.y.toFixed(2)}" width="${k.w.toFixed(2)}" height="${k.h.toFixed(2)}" fill="#000"/>`).join("");
+      maskDef = `<defs><mask id="ko"><rect width="${W}" height="${H}" fill="#fff"/>${rects}</mask></defs>`;
+      maskAttr = ` mask="url(#ko)"`;
+    }
+    const paths = gen.traces.filter(t => t.length >= 2).map(pts => {
+      const d = "M " + pts.map(pt => `${pt[0].toFixed(2)},${pt[1].toFixed(2)}`).join(" L ");
+      return `<path d="${d}" fill="none" stroke="#000" stroke-width="${sw}" stroke-linecap="${cap}" stroke-linejoin="${join}"/>`;
+    }).join("\n  ");
+
+    let vias = "";
+    if (p.endVia !== "none") {
+      const r = (p.viaD * PPM * 0.5).toFixed(2);
+      const vw = Math.max(p.traceW * PPM * 0.75, 0.14 * PPM).toFixed(2);
+      vias = gen.traces.filter(t => t.length >= 2).flatMap(pts => [pts[0], pts[pts.length - 1]]).map(pt =>
+        p.endVia === "dot"
+          ? `<circle cx="${pt[0].toFixed(2)}" cy="${pt[1].toFixed(2)}" r="${r}" fill="#000"/>`
+          : `<circle cx="${pt[0].toFixed(2)}" cy="${pt[1].toFixed(2)}" r="${r}" fill="none" stroke="#000" stroke-width="${vw}"/>`
+      ).join("\n  ");
+    }
+
+    const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${wMm}mm" height="${hMm}mm" viewBox="0 0 ${W} ${H}">\n  ${maskDef}\n  <g${maskAttr}>\n  ${paths}\n  ${vias}\n  </g>\n</svg>\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    a.download = "front_traces.svg";
+    a.click();
+    statusEl.textContent = "Експортовано векторний SVG";
+  }
+
+  // --- Wire UI ---
+  for (const id of [...RANGE_IDS, ...SEL_IDS, ...CHK_IDS]) {
+    document.getElementById(id).addEventListener("input", () => { updateLabels(); render(); });
+    document.getElementById(id).addEventListener("change", () => { updateLabels(); render(); });
+  }
+  document.querySelectorAll("[data-tool]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      tool = btn.dataset.tool;
+      document.querySelectorAll("[data-tool]").forEach(b => b.className = "btn");
+      btn.className = "btn " + (tool === "zone" ? "active" : tool === "keep" ? "active-red" : "active-blue");
+    });
+  });
+  document.getElementById("orientH").onclick = () => {
+    orient = "h";
+    document.getElementById("orientH").className = "btn active";
+    document.getElementById("orientV").className = "btn";
+    render();
+  };
+  document.getElementById("orientV").onclick = () => {
+    orient = "v";
+    document.getElementById("orientV").className = "btn active";
+    document.getElementById("orientH").className = "btn";
+    render();
+  };
+  document.getElementById("presetDDR").onclick = () => {
+    orient = "h";
+    document.getElementById("orientH").className = "btn active";
+    document.getElementById("orientV").className = "btn";
+    zone = { x: 1410, y: 470, w: 465, h: 660 };
+    fitRect(zone.x - 250, zone.y - 120, zone.w + 500, zone.h + 240, 0.90);
+  };
+  document.getElementById("presetEMMC").onclick = () => {
+    orient = "v";
+    document.getElementById("orientV").className = "btn active";
+    document.getElementById("orientH").className = "btn";
+    zone = { x: 1850, y: 1120, w: 480, h: 420 };
+    fitRect(zone.x - 200, zone.y - 180, zone.w + 400, zone.h + 360, 0.90);
+  };
+  document.getElementById("zoomDDR").onclick = () => fitRect(1100, 380, 1080, 860, 0.92);
+  document.getElementById("fitBtn").onclick = () => fitRect(0, 0, W, H, 0.95);
+  document.getElementById("randSeedBtn").onclick = () => {
+    document.getElementById("seed").value = Math.floor(Math.random() * 9999);
+    render();
+  };
+  document.getElementById("clearKeepBtn").onclick = () => { keepouts = []; refreshKeepList(); render(); };
+  document.getElementById("exportPngBtn").onclick = () => exportPng(false);
+  document.getElementById("exportComboBtn").onclick = () => exportPng(true);
+  document.getElementById("exportSvgBtn").onclick = exportSvg;
+  document.getElementById("saveJsonBtn").onclick = () => {
+    const data = { params: readParams(), orient, zone, keepouts };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    a.download = "front_traces_preset.json";
+    a.click();
+  };
+  document.getElementById("loadJsonBtn").onclick = () => document.getElementById("jsonFile").click();
+  document.getElementById("jsonFile").addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => {
+      const d = JSON.parse(t);
+      if (d.orient) {
+        orient = d.orient;
+        document.getElementById("orientH").className = "btn" + (orient === "h" ? " active" : "");
+        document.getElementById("orientV").className = "btn" + (orient === "v" ? " active" : "");
+      }
+      if (d.zone) zone = d.zone;
+      if (d.keepouts) { keepouts = d.keepouts; refreshKeepList(); }
+      if (d.params) {
+        for (const id of RANGE_IDS) if (id in d.params) document.getElementById(id).value = d.params[id];
+        for (const id of SEL_IDS) if (id in d.params) document.getElementById(id).value = d.params[id];
+        for (const id of CHK_IDS) if (id in d.params) document.getElementById(id).checked = d.params[id];
+      }
+      updateLabels(); render();
+    });
+  });
+
+  // --- Boot ---
+  const im = new Image();
+  im.onload = () => {
+    frontImg = im;
+    updateLabels();
+    resizeView();
+    fitRect(1100, 380, 1080, 860, 0.90);
+  };
+  im.src = M.front_b64;
+})();
+</script>
+</body>
+</html>

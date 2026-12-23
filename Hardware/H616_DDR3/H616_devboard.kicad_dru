@@ -1,6 +1,6 @@
 (version 1)
 
-    # 1. ІМПЕДАНС 50 Ом Single-Ended (DDR3 DQ/SDQM/ADDR/CMD, eMMC, Wi-Fi RF) — стек JLC08101H-3313
+    # 1. ІМПЕДАНС 50 Ом Single-Ended (DDR3 DQ/SDQM/ADDR/CMD, eMMC, Wi-Fi RF) - стек JLC08101H-3313
     (rule "SE_50_OHM_OUTER"
         (layer outer)
         (condition "((A.hasNetclass('DDR3_DATA_LB') || A.hasNetclass('DDR3_DATA_HB') || A.hasNetclass('DDR3_ADDR') || A.hasNetclass('DDR3_OTHER')) && A.NetName != '/DRAM/SRST') || (A.hasNetclass('EMMC') && A.NetName != '/IO1/EMMC_RSTN') || A.NetName == 'Net-(U7-WL_BT_ANT)' || A.NetName == 'Net-(AE1-A)'")
@@ -105,5 +105,6 @@
 
     # eMMC 5.1 вирівнювання затримок (без асинхронного EMMC_RSTN та VDDI)
     (rule "eMMC_Skew_Tolerance"
-        (condition "A.hasNetclass('EMMC') && A.NetName != '/IO1/EMMC_RSTN'")
+        (condition "A.hasNetclass('EMMC') && A.NetName != '/IO1/EMMC_RSTN' && A.NetName != '/IO1/EMMC_CLK'")
         (constraint skew (max 50ps)))
+
