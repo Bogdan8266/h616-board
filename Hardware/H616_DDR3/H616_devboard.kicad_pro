@@ -176,7 +176,7 @@
       "teardrop_options": [
         {
           "td_onpthpad": true,
-          "td_onroundshapesonly": false,
+          "td_onroundshapesonly": true,
           "td_onsmdpad": true,
           "td_ontrackend": true,
           "td_onvia": true
@@ -210,7 +210,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
-          "td_enabled": false,
+          "td_enabled": true,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -959,7 +959,7 @@
         "uuid": "44f68964-8d75-4db0-b784-705712e148bc"
       }
     ],
-    "used_designators": "#PWR16,#PWR42,#PWR46,#PWR55-58,#PWR86-197,#PWR200-229,AE1,BT1,C27,C65-119,D3-6,H1-4,J2-6,L6-11,Q1-5,R12-13,R21-60,RN1-3,SW1-2,TP9,U4-14",
+    "used_designators": "#PWR16,#PWR42,#PWR46,#PWR55-58,#PWR86-197,#PWR200-229,AE1,BT1,C27,C65-119,D3-6,H1-4,J2-6,L6-11,Q1-5,R12-13,R21-62,RN1-3,SW1-2,TP9,U4-14",
     "variants": []
   },
   "sheets": [
