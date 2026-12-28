@@ -1,31 +1,49 @@
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-yellow?style=for-the-badge&logo=server)
+![Status](https://img.shields.io/badge/STATUS-UNTESTED_PROTOTYPE-yellow?style=for-the-badge&logo=server)
 ![KiCad](https://img.shields.io/badge/KiCad-10.0-blue?style=for-the-badge&logo=kicad&logoColor=white)
 ![AllWinner](https://img.shields.io/badge/SoC-H616_Quad--Core-009688?style=for-the-badge&logo=allwinner&logoColor=white)
 ![PCB](https://img.shields.io/badge/PCB-8--Layer-purple?style=for-the-badge&logo=PCB)
-![Power](https://img.shields.io/badge/Power-SW6206_PD3.0_22.5W-orange?style=for-the-badge&logo=battery)
+![Power](https://img.shields.io/badge/Power-AXP717B_PMIC-orange?style=for-the-badge&logo=battery)
 
 # Nebula Board (Allwinner H616 Devboard)
 
-A compact, battery-powered 64-bit ARM development board measuring **50 mm × 50 mm** based on the **Allwinner H616** Quad-Core Cortex-A53 SoC with integrated powerbank PMU, high-speed DDR3, eMMC 5.1, and dual-band Wi-Fi.
+A compact, battery-powered 64-bit ARM development board measuring **50 mm × 50 mm** based on the **Allwinner H616** Quad-Core Cortex-A53 SoC with an integrated **AXP717B** single-cell Li-ion PMIC, high-speed DDR3, eMMC 5.1, and dual-band Wi-Fi.
 
-![Nebula Board 3D Render](pics/3d-render.png)
+> **Status:** Untested prototype. PCBs have been ordered for fabrication, and hardware bring-up has not been performed yet.
 
-Unlike standard commercial H616 boards (Orange Pi, Banana Pi, etc.) that require a 5V/3A wall adapter and shut down the moment you unplug the cable, **Nebula Board** features an onboard bidirectional fast-charging system that runs from a single Li-ion cell (18650 / Li-Po) and recharges via USB-C with USB-PD / QC4+.
+![Nebula Board 3D Render (Top)](pics/Screenshot%20From%202026-12-29%2001-25-59.png)
+![Nebula Board 3D Render (Bottom)](pics/Screenshot%20From%202026-12-29%2001-26-32.png)
+
+Unlike standard commercial H616 boards (Orange Pi, Banana Pi, etc.) that require an external 5V adapter and shut down the moment you unplug the cable, **Nebula Board** uses an onboard **AXP717B** single-cell NVDC PMIC to run from a 1S Li-ion / Li-Po battery and charge via USB-C.
 
 ---
 
-##  Board Layout & Architecture
+## Board Layout & Architecture
 
 The PCB has been floorplanned to strictly separate high-speed digital buses, power conversion, and radio frequency:
 
-![PCB Editor Layout](pics/pcb.png)
+### PCB Routing Timelapse
+
+[Watch PCB routing timelapse (MP4)](pics/timelaps.mp4)
+
+### Copper Layers
+
+**Top Layer (`F.Cu`)**
+![Top Layer F.Cu](pics/Screenshot%20From%202026-12-29%2001-24-52.png)
+
+**Inner Layer (`In2.Cu`)**
+![Inner Layer In2.Cu](pics/Screenshot%20From%202026-12-29%2001-24-56.png)
+
+**Inner Layer (`In5.Cu`)**
+![Inner Layer In5.Cu](pics/Screenshot%20From%202026-12-29%2001-25-01.png)
+
+**Bottom Layer (`B.Cu`)**
+![Bottom Layer B.Cu](pics/Screenshot%20From%202026-12-29%2001-25-04.png)
 
 * **Top-Right:** **Allwinner H616 SoC** (TFBGA284, 0.65 mm ball pitch).
 * **Top-Center:** **DDR3 SDRAM** (BGA-96) — routed horizontally directly into H616 with ~15 mm trace lengths for minimal skew.
 * **Bottom-Right:** **eMMC 5.1 Storage** (BGA-153) — routed vertically directly into the SoC for high-speed HS400 mode without crossing the DDR bus.
 * **Bottom-Right Corner:** **Micro-HDMI (J2)** — 100 Ω impedance-matched TMDS differential pairs routed cleanly along the board edge.
-* **Bottom-Center:** **AXP305 PMIC** — central multi-channel power distribution with 5 dedicated buck inductors (VDD_CPU, VDD_GPU, VCC_DRAM, etc.).
-* **Bottom-Left:** **SW6206 Powerbank Controller** — handles 18W–22.5W fast charging, 1S battery fuel gauge, and system power boost.
+* **Bottom-Left:** **AXP717B PMIC (U12)** — single-chip power management, 1S Li-ion charging, battery fuel gauge, and multi-channel DCDC/LDO distribution.
 * **Top-Left:** **Ampak AP6256 / Dual-Band Wi-Fi (2.4G / 5GHz + BT 5.0)** module with external **IPEX/U.FL** antenna connector.
 * **Top Edge:** Standard **40-pin GPIO header** (including hardware **I2S3** audio lines and **I2C0**).
 * **Bottom Edge:** **Dual USB-C ports** — isolated power and data paths.
@@ -63,28 +81,23 @@ The board is designed around a standard 8-layer stackup with a finished thicknes
 -->
 ---
 
-##  Power System (AXP305 + SW6206)
+## Power System (AXP717B)
 
-The board features a dual-PMIC architecture:
+The board uses a single-PMIC architecture based on the **AXP717B (`U12`)**, combining single-cell Li-ion/Li-Po charging, fuel gauging, and multi-channel power rails in one QFN-52 package:
 
-1. **SW6206 (Battery & Fast Charger):**
-   * Acts as a full-featured powerbank controller supporting **PD 3.0, QC 4+, AFC, FCP, and PPS** up to **22.5 W**.
-   * Regulates 1S Li-ion charging (set to **4.20 V** via `FLED/BSET` 10k resistor).
-   * Features a hardware 5 mΩ Kelvin-sense resistor (`VOUTSP`/`VOUTSN`) and synchronous buck-boost converter.
-   * Generates a stable **+5V system rail** (`+5VP_0`) for the board whether running from an external wall charger or boosting from battery.
-   * Controlled over **I2C (slave address `0x3C`)** by H616.
+1. **AXP717B (NVDC PMIC & Charger):**
+   * **Input:** 3.9 V–5.5 V via USB-C with **BC1.2** and **Type-C CC** input support (`CC1`, `CC2`, `D+_1`, `D-_1`).
+   * **Battery & Charging:** Integrated NVDC switch charger up to **3 A** for a single-cell Li-ion / Li-Po battery (`VBAT`), with **E-gauge 3.0** fuel gauge, `TS` thermal sense, and `CHGLED` output.
+   * **Control:** Controlled over **I2C/TWSI** (`PMU_SDA` / `PMU_SCK`) with `IRQ`, `PWRON`, and `PWROK` signaling to the H616.
+   * **DC-DC Buck Rails:**
+     * **`L8`:** `VDD_CPU` (feedback via `VDD_CPUFB`).
+     * **`L9`:** `VDD_GPU` (feedback via `VDD_GPUFB`).
+     * **`L10`:** `VCC_DRAM` (DDR3 memory supply).
+   * **LDO Outputs:** Provides regulated rails including `+1V8`, `+3.3V`, `VCC_SD`, and RTC power (`VRTC`).
 
-2. **AXP305 (System PMIC):**
-   * Takes the `+5VP_0` rail and steps it down via multiple high-efficiency DCDC buck converters:
-     * **DCDC A/B:** VDD_CPU (dynamically scaled for Cortex-A53 DVFS, ~0.9V–1.1V).
-     * **DCDC C:** VDD_GPU.
-     * **DCDC D:** VCC_DRAM (**1.50 V** for DDR3).
-     * **DCDC E:** VCC_SYS / IO (**3.30 V**).
-     * **ALDO1 / BLDO / CLDO:** Low-noise LDO rails for PLLs, eMMC IO (**1.80 V**), and analog audio.
-
-3. **Dual USB-C Topology:**
-   * **Port J4 (Power/Charge):** Connected to SW6206. Used to charge the battery or power the board with fast-charging adapters.
-   * **Port J3 (USB OTG / Data):** Connected directly to the Allwinner H616 USB OTG controller (`D+`/`D-`) with 5.1k CC pull-downs and Schottky diode power protection to `+5VP_0`. Allows flashing, ADB, Linux gadget networking, or USB host mode while on battery.
+2. **Dual USB-C Topology:**
+   * **Port J4 (Power/Charge):** Connected to the AXP717B (`5V_IN`, `CC1`/`CC2`, `D+_1`/`D-_1`) for charging the battery and powering the board from a 5 V USB-C source.
+   * **Port J3 (USB OTG / Data):** Connected directly to the Allwinner H616 USB OTG controller (`D+`/`D-`) with CC pull-downs and diode protection (`D4`). Allows flashing, ADB, Linux gadget networking, or USB host mode while on battery.
 
 ---
 
